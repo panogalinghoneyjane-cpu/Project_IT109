@@ -1,0 +1,16 @@
+[
+    {
+        "id": "6b1f6238b49e5",
+        "key": "\/works\/OL82563W",
+        "title": "Harry Potter and the Philosopher's Stone",
+        "author": "J. K. Rowling",
+        "year": 1997,
+        "isbn": "8000007886",
+        "cover_i": 15155833,
+        "category": "Ghosts",
+        "copies": 1,
+        "borrowed": 0,
+        "added_at": 1797218872,
+        "requests": []
+    }
+]

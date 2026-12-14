@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSU Digital Library Repository</title>
+<style>
+:root{--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#f3f4f6;--card:#fff;--green:#14622f;--green-d:#0f4d25;--green-l:#e6f3ea;--orange:#f26a1b;--red:#dc2626;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--green);color:#fff;height:68px;padding:0 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;flex:1}
+.logo-img{height:50px;width:auto;display:block}
+.csu-name{font:400 17px/1.05 Georgia,"Times New Roman",serif;font-variant:small-caps;letter-spacing:.4px;color:#fff;margin-right:2px}
+.brand div{border-left:1px solid rgba(255,255,255,.35);padding-left:12px;line-height:1.2}
+.brand b{display:block;font-size:15px}.brand small{font-size:11px;color:#cfe6d6}
+.who{display:flex;align-items:center;gap:10px}
+.who select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:5px 8px;font-size:13px}
+.who select option{color:#111}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:700}
+code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all}
+.log td{font-size:12px}.st{font-weight:700}.st.ok{color:var(--ok)}.st.bad{color:var(--red)}
+.layout{display:flex;min-height:calc(100vh - 68px)}
+.side{width:210px;background:#fff;border-right:1px solid var(--line);padding:16px 12px;flex-shrink:0;position:sticky;top:68px;align-self:flex-start;height:calc(100vh - 68px)}
+.side h6{margin:0 0 10px 8px;font:600 11px system-ui;color:var(--muted);letter-spacing:.5px}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;border-radius:6px;font:inherit;font-weight:600;color:var(--green);cursor:pointer;margin-bottom:3px}
+.side button:hover{background:#f3f7f4}
+.side button.on{background:var(--green-l);color:var(--ink)}
+.dots{background:none;border:0;font-size:22px;line-height:1;cursor:pointer;padding:2px 9px;border-radius:6px;color:var(--ink)}
+.dots:hover{background:#f3f4f6}
+.menu{position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.15);padding:4px;z-index:2;min-width:240px}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;font:inherit;cursor:pointer;border-radius:6px}
+.menu button:hover{background:#f3f4f6}
+main{flex:1;min-width:0;padding:22px 26px 60px;max-width:1200px}
+h1{margin:0;font-size:24px;font-weight:700}
+.sub{color:var(--muted);margin:2px 0 18px}
+select,input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bar input{flex:1;min-width:200px}
+button.btn{background:var(--green);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.btn:hover{background:var(--green-d)}
+button.btn.alt{background:#fff;color:var(--green);border:1px solid var(--green)}
+button.btn.del{background:var(--red)}
+button.btn.sm{padding:5px 10px;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0;font-size:15px}.card .hint{color:var(--muted);font-size:12px;margin:2px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{display:flex;align-items:center;gap:12px;padding:16px}
+.ico{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;flex-shrink:0}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.g{background:var(--green-l);color:var(--ok)}.ico.o{background:#fff1e6;color:var(--orange)}.ico.r{background:#fee2e2;color:var(--red)}.ico.b{background:#e0ecff;color:#2563eb}
+.stat span{color:var(--muted);font-size:13px;display:block}.stat b{font-size:24px;line-height:1.1}
+.grid2{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}main{padding:18px 14px}.layout{flex-direction:column}.side{width:auto;height:auto;position:static;display:flex;gap:6px;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.side h6{display:none}.side button{width:auto;margin:0}}
+.rank{display:grid;grid-template-columns:24px 1fr 130px 28px 54px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.rank small{color:var(--muted);display:block;font-size:11px}
+.rank .tr{height:7px;background:#e5e7eb;border-radius:9px}.rank .tr i{display:block;height:100%;background:var(--green);border-radius:9px}
+.rank a{color:var(--green);font-weight:600;cursor:pointer;text-align:right}
+.rank.head{border:0;color:var(--muted);font-weight:600;font-size:12px;padding-bottom:2px}
+.recent{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.recent img{width:34px;height:46px;object-fit:cover;border-radius:3px;background:#dfe6e2}
+.recent div{flex:1;min-width:0}.recent b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent small{color:var(--muted)}.recent time{color:var(--muted);font-size:12px;white-space:nowrap}
+.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.more{display:block;text-align:center;color:var(--green);font-weight:600;padding-top:12px;border-top:1px solid var(--line);margin-top:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:#f9fafb;font-size:12px;color:var(--muted)}
+td img{width:42px;height:60px;object-fit:cover;border-radius:3px;background:#dfe6e2;display:block}
+.tablewrap{overflow-x:auto}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.pill.a{background:#dcfce7;color:var(--ok)}.pill.b{background:#fee2e2;color:var(--red)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.msg{padding:10px 14px;border-radius:6px;margin-bottom:12px;display:none}
+.msg.ok{display:block;background:#dcfce7;color:#14532d}.msg.err{display:block;background:#fee2e2;color:#7f1d1d}
+.loading{padding:30px;text-align:center;color:var(--muted)}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}
+.rec img{width:100%;height:160px;object-fit:cover;border-radius:6px;background:#dfe6e2}
+.rec b{display:block;margin-top:6px}
+dialog{border:0;border-radius:12px;padding:22px;width:min(420px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(10,20,15,.45)}
+dialog label{display:block;margin:10px 0 3px;font-size:13px;color:var(--muted)}
+dialog input{width:100%}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.hide{display:none!important}
+.empty{padding:26px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo-img" src="csu-logo.png" alt="Caraga State University seal"><span class="csu-name">Caraga State<br>University</span><div><b>Digital Library Repository</b><small>Main Campus</small></div></div>
+  <div class="who">
+    <select id="role" aria-label="Role">
+      <option value="librarian">Librarian</option>
+      <option value="student">Student</option>
+      <option value="faculty">Faculty</option>
+    </select>
+    <div class="avatar" id="avatar">L</div>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="tabs">
+  <h6>MENU</h6>
+  <button data-t="lib" class="on">My Library</button>
+  <button data-t="search" id="tabSearch">Search Open Library</button>
+</nav>
+<main>
+  <div id="msg" class="msg"></div>
+  <h1 id="pageTitle">My Library</h1>
+  <p class="sub" id="pageSub"></p>
+
+  
+  <section id="lib">
+    <div class="bar">
+      <input id="filter" placeholder="Filter by title or author...">
+      <select id="catFilter"><option value="">All categories</option></select>
+<button class="btn" id="addBtn">+ Add Book</button>
+    </div>
+    <div id="libBody"></div>
+  </section>
+
+  <section id="search" class="hide">
+    <div class="bar">
+      <input id="q" placeholder="Search books (e.g. harry potter, algebra, philippines)..." >
+      <button class="btn" id="goSearch">Search</button>
+    </div>
+    <div id="searchBody"><div class="empty">Search the Open Library catalog, then add books to your library.</div></div>
+  </section>
+
+    </main>
+</div>
+
+<dialog id="viewDlg" style="width:min(680px,94vw)">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
+    <h3 id="viewTitle" style="margin:0">Details</h3>
+    <div style="position:relative"><button class="dots" id="viewMore" aria-label="More options">&#8942;</button>
+      <div class="menu hide" id="viewMenu"><button id="viewToggle">Show raw JSON (API response)</button></div></div>
+  </div>
+  <div id="viewBody"></div>
+  <pre id="viewJson" class="hide" style="background:#0b1220;color:#e5e7eb;padding:12px;border-radius:8px;max-height:40vh;overflow:auto;font-size:12px;margin:12px 0 0;white-space:pre-wrap;word-break:break-word"></pre>
+  <div class="row"><button class="btn" id="viewClose">Close</button></div>
+</dialog>
+<dialog id="dlg">
+  <h3 id="dlgTitle" style="margin:0 0 4px"></h3>
+  <div id="dlgSub" style="color:var(--muted);font-size:13px"></div>
+  <label for="fTitle">Title</label><input id="fTitle">
+  <label for="fCat">Category / Subject</label><input id="fCat" list="catList"><datalist id="catList"></datalist>
+  <label for="fCopies">Copies</label><input id="fCopies" type="number" min="1" max="1000" value="1">
+  <div class="row"><button class="btn alt" id="dlgCancel">Cancel</button><button class="btn" id="dlgSave">Save</button></div>
+</dialog>
+
+<script>
+/* ================= CONFIG ================= */
+const API  = 'api.php';                                   // our backend (CRUD)
+const OL   = 'https://openlibrary.org/search.json';       // third-party API (Open Library)
+const FIELDS = 'key,title,author_name,first_publish_year,isbn,subject,cover_i';
+
+let books = [];        // saved books (from api.php)
+let results = [];      // last Open Library results
+let resultsTotal = 0;  // total found (numFound)
+let editing = null;    // {mode:'add'|'edit', ...}
+
+const $ = id => document.getElementById(id);
+const role = () => $('role').value;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cover = (c, s='M') => Number.isInteger(+c) && +c > 0 ? `https://covers.openlibrary.org/b/id/${+c}-${s}.jpg` : 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="42" height="60"><rect width="42" height="60" fill="#dfe6e2"/></svg>');
+const avail = b => b.copies - b.borrowed;
+const pend = b => (b.requests||[]).length;   // pending borrow requests
+
+/* ---- log every request in the browser console (F12) ---- */
+function track(method, url, status, ms, source){   // shows every request in the browser console (F12) for the demo
+  console.log(`[${source}] ${method} ${url} -> ${status} (${Math.round(ms)} ms)`);
+}
+
+function notify(text, type='ok'){
+  const m=$('msg'); m.textContent=text; m.className='msg '+type;
+  clearTimeout(notify.t); notify.t=setTimeout(()=>m.className='msg',4500);
+}
+
+/* ---- helper: call our backend with role header ---- */
+async function call(method, id, body){
+  const url = API + (id?`?id=${id}`:''); const t0 = performance.now(); let status='ERR';
+  try{
+    const r = await fetch(url, {
+      method, headers:{'Content-Type':'application/json','X-Role':role()},
+      body: body ? JSON.stringify(body) : undefined
+    });
+    status = r.status;
+    const data = await r.json().catch(()=>({error:'Server returned an invalid response. Is the app opened through "php -S localhost:8000"?'}));
+    if(!r.ok) throw new Error(data.error || 'Request failed ('+r.status+')');
+    return data;
+  }catch(e){
+    if(e instanceof TypeError) throw new Error('Cannot reach api.php. Run "php -S localhost:8000" in the project folder and open http://localhost:8000');
+    throw e;
+  }finally{ track(method, url, status, performance.now()-t0, 'api.php'); }
+}
+
+/* ---- call the third-party API (Open Library) with timeout + clear errors ---- */
+async function olFetch(url){
+  const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 20000);
+  const t0 = performance.now(); let status='ERR';
+  try{
+    const r = await fetch(url, {signal: ctl.signal});
+    status = r.status;
+    if(!r.ok) throw new Error('Open Library returned status '+r.status);
+    return await r.json();
+  }catch(e){
+    if(e.name==='AbortError') throw new Error('Open Library took too long to answer (20 seconds). Please try again.');
+    if(e instanceof TypeError) throw new Error('No internet connection, or Open Library cannot be reached.');
+    throw e;
+  }finally{ clearTimeout(to); track('GET', url, status, performance.now()-t0, 'Open Library'); }
+}
+
+/* ================= READ (saved books) ================= */
+async function loadBooks(){
+  $('libBody').innerHTML='<div class="loading">Loading library...</div>';
+  try{ books = await call('GET'); }
+  catch(e){ notify('Could not load library: '+e.message,'err'); books=[]; }
+  renderAll();
+}
+
+function renderAll(){ fillCats(); renderLib(); }
+
+function fillCats(){
+  const cats=[...new Set(books.map(b=>b.category))].sort();
+  const cur=$('catFilter').value;
+  $('catFilter').innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+  $('catList').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+}
+
+/* ================= LIBRARY TABLE ================= */
+function renderLib(){
+  const f=$('filter').value.toLowerCase(), c=$('catFilter').value, isLib=role()==='librarian';
+  const list=books.filter(b=>(!c||b.category===c)&&(b.title+' '+b.author).toLowerCase().includes(f));
+  if(!list.length){ $('libBody').innerHTML='<div class="empty">No books found. Use "Search Open Library" to add some.</div>'; return; }
+  $('libBody').innerHTML=`<div class="tablewrap"><table><thead><tr><th></th><th>Title</th><th>Author</th><th>Year</th><th>Category</th><th>Copies</th><th>Status</th><th>Actions</th></tr></thead><tbody>`+
+  list.map(b=>`<tr>
+    <td><img src="${cover(b.cover_i)}" alt=""></td>
+    <td><b>${esc(b.title)}</b></td><td>${esc(b.author)}</td><td>${esc(b.year??'-')}</td>
+    <td>${esc(b.category)}</td><td>${avail(b)} / ${b.copies}</td>
+    <td><span class="pill ${avail(b)>0?'a':'b'}">${avail(b)>0?'Available':'Borrowed'}</span>${pend(b)?`<br><small style="color:var(--muted)">${pend(b)} pending request${pend(b)>1?'s':''}</small>`:''}</td>
+    <td><div class="actions">
+      <button class=\"btn sm alt\" onclick=\"viewBook('${b.id}')\">View</button>
+${isLib?`<button class="btn sm" ${avail(b)-pend(b)<1?'disabled':''} onclick="act('${b.id}','borrow')">Borrow</button>`
+        :`<button class="btn sm" ${avail(b)-pend(b)<1?'disabled':''} onclick="act('${b.id}','request')">Request Borrow</button>`}
+      ${isLib&&pend(b)?`<button class="btn sm" onclick="act('${b.id}','approve')">Approve (${pend(b)})</button><button class="btn sm del" onclick="act('${b.id}','reject')">Reject</button>`:''}
+      <button class="btn sm alt" ${b.borrowed<1?'disabled':''} onclick="act('${b.id}','return')">Return</button>
+      ${isLib?`<button class="btn sm alt" onclick="openEdit('${b.id}')">Edit</button><button class="btn sm del" onclick="del('${b.id}')">Delete</button>`:''}
+    </div></td></tr>`).join('')+'</tbody></table></div>';
+}
+
+async function act(id,action){
+  try{ await call('PATCH',id,{action}); notify({borrow:'Book borrowed.',request:'Borrow request sent. Wait for the librarian to approve.',approve:'Request approved. Book borrowed.',reject:'Request rejected.','return':'Book returned.'}[action]); await loadBooks(); }
+  catch(e){ notify(e.message,'err'); }
+}
+
+/* ================= DELETE ================= */
+async function del(id){
+  const b=books.find(x=>x.id===id);
+  if(!confirm(`Delete "${b.title}" from the library?`)) return;
+  try{ await call('DELETE',id); notify('Book deleted.'); await loadBooks(); }
+  catch(e){ notify(e.message,'err'); }
+}
+
+/* ================= SEARCH: READ from Open Library (third-party API) ================= */
+async function search(){
+  const q=$('q').value.trim();
+  if(!q){ notify('Please type something to search.','err'); return; }
+  $('searchBody').innerHTML='<div class="loading">Searching Open Library...</div>';
+  $('goSearch').disabled=true;
+  const base=`${OL}?q=${encodeURIComponent(q)}&limit=15`;
+  try{
+    let data;
+    try{ data=await olFetch(`${base}&fields=${FIELDS}`); }
+    catch(e1){ data=await olFetch(base); }   // one automatic retry with a simpler request
+    results=data.docs||[]; resultsTotal=data.numFound||0;
+    renderResults(resultsTotal);
+  }catch(e){
+    results=[];
+    $('searchBody').innerHTML=`<div class="empty">Search failed: ${esc(e.message)}<br><br><button class="btn sm" onclick="search()">Try again</button></div>`;
+    notify('Search failed: '+e.message,'err');
+  }finally{ $('goSearch').disabled=false; }
+}
+function renderResults(n){
+  if(!results.length){ $('searchBody').innerHTML='<div class="empty">No results found. Try another keyword.</div>'; return; }
+  $('searchBody').innerHTML=`<p style="color:var(--muted)">${n.toLocaleString()} results (showing ${results.length})</p><div class="tablewrap"><table><thead><tr><th></th><th>Title</th><th>Author</th><th>Year</th><th>Subject</th><th></th></tr></thead><tbody>`+
+  results.map((d,i)=>`<tr><td><img src="${cover(d.cover_i)}" alt=""></td>
+    <td><b>${esc(d.title)}</b></td><td>${esc((d.author_name||['Unknown'])[0])}</td><td>${esc(d.first_publish_year??'-')}</td>
+    <td>${esc((d.subject||['-'])[0])}</td>
+    <td><div class="actions"><button class="btn sm alt" onclick="viewWork(${i})">View</button>${role()==='librarian'?`<button class="btn sm" onclick="openAdd(${i})">Add to Library</button>`:`<button class="btn sm" onclick="borrowFromSearch(${i})">Request Borrow</button>`}</div></td></tr>`).join('')+'</tbody></table></div>';
+}
+
+/* ================= BORROW straight from Open Library (student / faculty) =================
+   No librarian approval needed: the book is saved to the library automatically (1 copy,
+   category from its Open Library subject) if it is not there yet, then borrowed. */
+async function borrowFromSearch(i){
+  const d=results[i];
+  try{
+    let b=books.find(x=>x.key===d.key);
+    if(!b){
+      const subs=d.subject||[];
+      b=await call('POST',null,{key:d.key,title:d.title||'Untitled',
+        category:(subs.find(x=>!x.includes(':'))||subs[0]||'General').slice(0,150),copies:1,
+        author:(d.author_name||['Unknown'])[0],year:d.first_publish_year??null,
+        isbn:(d.isbn||[])[0]??null,cover_i:d.cover_i??null});
+    }
+    await call('PATCH',b.id,{action:'request'});
+    notify('Borrow request for "'+d.title+'" sent. Wait for the librarian to approve.'); await loadBooks();
+  }catch(e){ notify(e.message,'err'); await loadBooks(); }
+}
+
+/* ================= VIEW details (READ one record) ================= */
+function showDetails({title, cover:c, rows, text, raw}){
+  $('viewTitle').textContent=title;
+  $('viewBody').innerHTML=`<div style="display:flex;gap:16px;align-items:flex-start"><img src="${cover(c,'M')}" alt="" style="width:110px;height:160px;object-fit:cover;border-radius:6px;background:#dfe6e2;flex-shrink:0"><table style="border:0;background:none;width:auto"><tbody>${rows.map(([k,v])=>`<tr><td style="border:0;padding:3px 14px 3px 0;color:var(--muted);white-space:nowrap">${k}</td><td style="border:0;padding:3px 0"><b>${esc(v)}</b></td></tr>`).join('')}</tbody></table></div>${text?`<p style="margin:14px 0 0">${esc(text)}</p>`:''}`;
+  $('viewJson').textContent=JSON.stringify(raw,null,2);
+  $('viewJson').classList.add('hide'); $('viewMenu').classList.add('hide'); $('viewToggle').textContent='Show raw JSON (API response)';
+  $('viewDlg').showModal();
+}
+async function viewWork(i){      // GET one record from Open Library (third-party)
+  const d=results[i];
+  try{
+    const w=await olFetch('https://openlibrary.org'+d.key+'.json');
+    let desc=w.description; if(desc && desc.value) desc=desc.value;
+    desc=String(desc||'No description available.').replace(/\s+/g,' ').trim();
+    if(desc.length>600) desc=desc.slice(0,600)+'...';
+    showDetails({title:d.title, cover:d.cover_i, raw:w, text:desc, rows:[
+      ['Author',(d.author_name||['Unknown']).join(', ')],['First published',d.first_publish_year??'-'],
+      ['Subjects',(d.subject||['-']).slice(0,5).join(', ')],['Open Library key',d.key]]});
+  }catch(e){ notify(e.message,'err'); }
+}
+async function viewBook(id){     // GET one record from our api.php
+  try{
+    const b=await call('GET',id);
+    showDetails({title:b.title, cover:b.cover_i, raw:b, rows:[
+      ['Author',b.author],['Year',b.year??'-'],['ISBN',b.isbn??'-'],['Category',b.category],
+      ['Copies',b.copies],['Available',avail(b)],['Borrowed',b.borrowed]]});
+  }catch(e){ notify(e.message,'err'); }
+}
+
+
+/* ================= CREATE / UPDATE dialog ================= */
+function openAdd(i){
+  const d=results[i]; editing={mode:'add',d};
+  $('dlgTitle').textContent='Add to Library'; $('dlgSub').textContent='From Open Library: '+d.key;
+  $('fTitle').value=d.title||''; { const subs=d.subject||[]; $('fCat').value=subs.find(x=>!x.includes(':'))||subs[0]||''; } $('fCopies').value=1;
+  $('dlg').showModal();
+}
+function openEdit(id){
+  const b=books.find(x=>x.id===id); editing={mode:'edit',id};
+  $('dlgTitle').textContent='Edit Book'; $('dlgSub').textContent='Borrowed now: '+b.borrowed;
+  $('fTitle').value=b.title; $('fCat').value=b.category; $('fCopies').value=b.copies;
+  $('dlg').showModal();
+}
+async function saveDlg(){
+  const title=$('fTitle').value.trim(), category=$('fCat').value.trim(), copies=parseInt($('fCopies').value,10);
+  // client-side validation (server validates too)
+  if(!title) return notify('Title is required.','err');
+  if(!category) return notify('Category is required.','err');
+  if(!copies||copies<1) return notify('Copies must be at least 1.','err');
+  if(copies>1000) return notify('Copies cannot be more than 1000.','err');
+  try{
+    if(editing.mode==='add'){
+      const d=editing.d;
+      await call('POST',null,{key:d.key,title,category,copies,author:(d.author_name||['Unknown'])[0],
+        year:d.first_publish_year??null,isbn:(d.isbn||[])[0]??null,cover_i:d.cover_i??null});
+      notify('Book added to the library!');
+    } else { await call('PUT',editing.id,{title,category,copies}); notify('Book updated.'); }
+    $('dlg').close(); await loadBooks();
+  }catch(e){ notify(e.message,'err'); }
+}
+
+/* ================= UI wiring ================= */
+const TITLES={lib:['My Library','Browse, borrow and return books.'],search:['Search Open Library','Find any book from Open Library and request to borrow it. (Librarians can also add books with custom copies.)']};
+function show(t){
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  Object.keys(TITLES).forEach(s=>$(s).classList.toggle('hide',s!==t));
+  $('pageTitle').textContent=TITLES[t][0]; $('pageSub').textContent=TITLES[t][1];
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+$('addBtn').onclick=()=>show('search');
+$('pageSub').textContent=TITLES.lib[1];
+$('goSearch').onclick=search;
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')search();});
+$('filter').oninput=renderLib; $('catFilter').onchange=renderLib;
+$('viewClose').onclick=()=>$('viewDlg').close();
+$('viewMore').onclick=e=>{ e.stopPropagation(); $('viewMenu').classList.toggle('hide'); };
+$('viewDlg').addEventListener('click',()=>$('viewMenu').classList.add('hide'));
+$('viewToggle').onclick=()=>{ const h=$('viewJson').classList.toggle('hide'); $('viewToggle').textContent=h?'Show raw JSON (API response)':'Hide raw JSON'; };
+$('dlgCancel').onclick=()=>$('dlg').close(); $('dlgSave').onclick=saveDlg;
+$('role').onchange=()=>{ $('avatar').textContent=role()[0].toUpperCase(); renderLib(); if(results.length) renderResults(resultsTotal); };
+$('role').onchange();   // sync avatar/buttons with the selected role (browser may restore it on reload)
+loadBooks();
+</script>
+</body>
+</html>

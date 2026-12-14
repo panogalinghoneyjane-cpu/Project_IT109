@@ -1,0 +1,232 @@
+{
+  "info": {
+    "name": "CSU Digital Library - ITE 109",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Third-party API: Open Library. Our backend: api.php (run: php -S localhost:8000). Role is sent in the X-Role header (librarian | student | faculty)."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "bookId",
+      "value": "PASTE_ID_FROM_GET_ALL"
+    }
+  ],
+  "item": [
+    {
+      "name": "Open Library (third-party)",
+      "item": [
+        {
+          "name": "Search books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://openlibrary.org/search.json?q=harry potter&limit=15&fields=key,title,author_name,first_publish_year,isbn,subject,cover_i"
+            }
+          }
+        },
+        {
+          "name": "Get one work",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://openlibrary.org/works/OL82563W.json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Library backend (api.php)",
+      "item": [
+        {
+          "name": "READ all books",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "student"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api.php"
+            }
+          }
+        },
+        {
+          "name": "READ one book",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "student"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api.php?id={{bookId}}"
+            }
+          }
+        },
+        {
+          "name": "CREATE book (librarian)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "librarian"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api.php"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"/works/OL82563W\",\n  \"title\": \"Harry Potter and the Philosopher's Stone\",\n  \"author\": \"J.K. Rowling\",\n  \"year\": 1997,\n  \"isbn\": null,\n  \"cover_i\": null,\n  \"category\": \"Fantasy\",\n  \"copies\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "CREATE book as student (expect 403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "student"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api.php"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Test\",\n  \"category\": \"Test\",\n  \"copies\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "CREATE invalid (expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "librarian"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api.php"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"category\": \"Fantasy\",\n  \"copies\": 0\n}"
+            }
+          }
+        },
+        {
+          "name": "UPDATE book (librarian)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "librarian"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api.php?id={{bookId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated title\",\n  \"category\": \"Fantasy\",\n  \"copies\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "BORROW",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "student"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api.php?id={{bookId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"borrow\"\n}"
+            }
+          }
+        },
+        {
+          "name": "RETURN",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "student"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api.php?id={{bookId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"return\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE book (librarian)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "librarian"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api.php?id={{bookId}}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
